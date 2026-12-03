@@ -10,7 +10,7 @@ import java.util.stream.StreamSupport;
 
 /**
  * Interfata pentru operatiile CRUD
- * @param <ID> tipul ID-ului a entitatii
+ * @param <ID> tipul ID-ului al entitatii
  * @param <E> tipul entitatii
  */
 public interface Repository<ID,E extends Entity<ID>> {

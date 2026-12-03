@@ -1,10 +1,7 @@
 package Factory;
 
 import Repository.*;
-import domain.Prietenie;
-import domain.Tuple;
-import domain.Utilizator;
-import domain.Validator;
+import domain.*;
 import exceptions.RepoException;
 
 import java.io.IOException;
@@ -79,5 +76,17 @@ public class RepositoryFactory {
     }
     public int getPageSize() {
         return Integer.parseInt(properties.getProperty("page.size", "2"));
+    }
+
+    /**
+     * Creates the database repository for friend requests.
+     *
+     * @return a {@link Repository} for {@link domain.CererePrietenie}
+     */
+    public Repository<Long, CererePrietenie> createCererePrietenieRepository(){
+        String url = properties.getProperty("db.url");
+        String user =  properties.getProperty("db.user");
+        String password =  properties.getProperty("db.password");
+        return new CererePrietenieDbRepository(url,user,password);
     }
 }

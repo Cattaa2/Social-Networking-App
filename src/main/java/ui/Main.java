@@ -1,3 +1,5 @@
+package ui;
+
 import Factory.RepositoryFactory;
 import Repository.Repository;
 import Service.ComunitateService;
@@ -7,7 +9,6 @@ import domain.*;
 import exceptions.RepoException;
 import exceptions.ServiceException;
 import exceptions.ValidationException;
-import ui.Console;
 
 public class Main{
     public static void main(String[] args) {

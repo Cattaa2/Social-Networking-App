@@ -6,18 +6,24 @@ import domain.Prietenie;
 import domain.Tuple;
 import domain.Utilizator;
 import exceptions.ServiceException;
+import util.events.ChangeEventType;
+import util.events.EntityChangeEvent;
+import util.observer.Observable;
+import util.observer.Observer;
 import util.paging.Page;
 import util.paging.Pageable;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-public class PrietenieService {
+public class PrietenieService implements Observable<EntityChangeEvent<Prietenie>> {
     private Repository<Integer, Utilizator> repoUtilizatori;
     private Repository<Tuple<Integer,Integer>, Prietenie> repoPrietenii;
+    private final List<Observer<EntityChangeEvent<Prietenie>>> observers = new ArrayList<>();
 
     public PrietenieService(Repository<Tuple<Integer,Integer>, Prietenie> repoPrietenii, Repository<Integer, Utilizator> repoUtilizatori) {
         this.repoUtilizatori = repoUtilizatori;
@@ -54,13 +60,15 @@ public class PrietenieService {
         }
         u1.addPrieten(u2);
         u2.addPrieten(u1);
+        notifyObservers(new EntityChangeEvent<>(ChangeEventType.ADD, p));
     }
 
     public void removePrietenie(int idUser1, int idUser2){
         Tuple<Integer,Integer> id = new Tuple<>(Math.min(idUser1,idUser2),Math.max(idUser1,idUser2));
-        repoPrietenii.delete(id).orElseThrow(() -> new ServiceException("Prietenia nu exista!"));
+        Prietenie stearsa = repoPrietenii.delete(id).orElseThrow(() -> new ServiceException("Prietenia nu exista!"));
         repoUtilizatori.findOne(idUser1).ifPresent(u1 -> repoUtilizatori.findOne(idUser2).ifPresent(u1::removePrieten));
         repoUtilizatori.findOne(idUser2).ifPresent(u2 -> repoUtilizatori.findOne(idUser1).ifPresent(u2::removePrieten));
+        notifyObservers(new EntityChangeEvent<>(ChangeEventType.DELETE, stearsa));
     }
 
     public Iterable<Prietenie> getAllPrietenii() {
@@ -83,5 +91,20 @@ public class PrietenieService {
             return dbRepo.findFriendsOnPage(userId, pageable);
         }
         throw new UnsupportedOperationException("Paginarea functioneaza doar pt database");
+    }
+
+    @Override
+    public void addObserver(Observer<EntityChangeEvent<Prietenie>> e) {
+        observers.add(e);
+    }
+
+    @Override
+    public void removeObserver(Observer<EntityChangeEvent<Prietenie>> e) {
+        observers.remove(e);
+    }
+
+    @Override
+    public void notifyObservers(EntityChangeEvent<Prietenie> t) {
+        observers.forEach(x -> x.update(t));
     }
 }
