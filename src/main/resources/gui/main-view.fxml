@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gui.MainController"
+      spacing="20" style="-fx-padding: 15;">
+
+    <VBox spacing="10">
+        <Label text="Utilizatori"/>
+        <TableView fx:id="usersTable">
+            <columns>
+                <TableColumn fx:id="userIdCol" text="ID"/>
+                <TableColumn fx:id="userNumeCol" text="Nume"/>
+                <TableColumn fx:id="userPrenumeCol" text="Prenume"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button fx:id="prevUsersBtn" text="Anterior" onAction="#handlePrevUsersPage"/>
+            <Label fx:id="usersPageLabel" text="Pagina 1 din 1"/>
+            <Button fx:id="nextUsersBtn" text="Urmator" onAction="#handleNextUsersPage"/>
+        </HBox>
+        <HBox spacing="10">
+            <Button text="Adauga" onAction="#handleAddUser"/>
+            <Button text="Modifica" onAction="#handleEditUser"/>
+            <Button text="Sterge" onAction="#handleDeleteUser"/>
+        </HBox>
+    </VBox>
+
+    <VBox spacing="10">
+        <Label fx:id="selectedUserLabel" text="Selecteaza un utilizator"/>
+
+        <Label text="Prieteni:"/>
+        <TableView fx:id="friendsTable">
+            <columns>
+                <TableColumn fx:id="friendIdCol" text="ID"/>
+                <TableColumn fx:id="friendNumeCol" text="Nume"/>
+                <TableColumn fx:id="friendPrenumeCol" text="Prenume"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button fx:id="prevFriendsBtn" text="Anterior" onAction="#handlePrevFriendsPage"/>
+            <Label fx:id="friendsPageLabel" text="Pagina 1 din 1"/>
+            <Button fx:id="nextFriendsBtn" text="Urmator" onAction="#handleNextFriendsPage"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Trimite cerere ID:"/>
+            <TextField fx:id="targetUserIdField"/>
+            <Button text="Trimite" onAction="#handleSendRequest"/>
+        </HBox>
+
+        <Label text="Cereri primite:"/>
+        <TableView fx:id="requestsTable">
+            <columns>
+                <TableColumn fx:id="reqIdCol" text="ID"/>
+                <TableColumn fx:id="reqFromCol" text="De la"/>
+                <TableColumn fx:id="reqStatusCol" text="Status"/>
+                <TableColumn fx:id="reqDateCol" text="Data"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button text="Accepta" onAction="#handleApproveRequest"/>
+            <Button text="Respinge" onAction="#handleRejectRequest"/>
+        </HBox>
+    </VBox>
+</HBox>

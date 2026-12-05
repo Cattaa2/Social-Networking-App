@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gui.EditUserController"
+      spacing="10" style="-fx-padding: 15;">
+    <Label text="Nume:"/>
+    <TextField fx:id="numeField"/>
+    <Label text="Prenume:"/>
+    <TextField fx:id="prenumeField"/>
+    <HBox spacing="10">
+        <Button text="Salveaza" onAction="#handleSave"/>
+        <Button text="Anuleaza" onAction="#handleCancel"/>
+    </HBox>
+</VBox>
