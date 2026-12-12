@@ -2,6 +2,7 @@ package gui;
 
 import Service.CererePrietenieService;
 import Service.PrietenieService;
+import Service.RaportService;
 import Service.UtilizatorService;
 import domain.CererePrietenie;
 import domain.RequestStatus;
@@ -35,6 +36,7 @@ public class MainController implements Observer<EntityChangeEvent<Utilizator>> {
     private UtilizatorService utilizatorService;
     private PrietenieService prietenieService;
     private CererePrietenieService cererePrietenieService;
+    private RaportService raportService;
     private Stage primaryStage;
 
     private final ObservableList<Utilizator> usersModel = FXCollections.observableArrayList();
@@ -99,10 +101,12 @@ public class MainController implements Observer<EntityChangeEvent<Utilizator>> {
     }
 
     public void setServices(UtilizatorService utilizatorService, PrietenieService prietenieService,
-                            CererePrietenieService cererePrietenieService, Stage primaryStage) {
+                            CererePrietenieService cererePrietenieService, RaportService raportService,
+                            Stage primaryStage) {
         this.utilizatorService = utilizatorService;
         this.prietenieService = prietenieService;
         this.cererePrietenieService = cererePrietenieService;
+        this.raportService = raportService;
         this.primaryStage = primaryStage;
 
         this.utilizatorService.addObserver(this);
@@ -334,4 +338,28 @@ public class MainController implements Observer<EntityChangeEvent<Utilizator>> {
         respondToSelectedRequest(RequestStatus.REJECTED);
     }
 
+    @FXML
+    private void handleOpenRapoarte() {
+        if (selectedUser == null) {
+            MessageAlert.showErrorMessage(primaryStage, "Selecteaza mai intai un utilizator din tabel!");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/rapoarte-view.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Rapoarte - " + selectedUser.getNume() + " " + selectedUser.getPrenume());
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(primaryStage);
+            dialogStage.setScene(scene);
+
+            RapoarteController controller = loader.getController();
+            controller.setService(raportService, selectedUser, dialogStage);
+
+            dialogStage.show();
+        } catch (IOException e) {
+            MessageAlert.showErrorMessage(primaryStage, "Nu s-a putut deschide fereastra de rapoarte: " + e.getMessage());
+        }
+    }
 }

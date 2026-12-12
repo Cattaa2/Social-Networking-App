@@ -6,6 +6,7 @@ module socialnetwork {
 
     opens gui to javafx.fxml;
     opens domain to javafx.base;
+    opens Service;
 
     exports gui;
 }

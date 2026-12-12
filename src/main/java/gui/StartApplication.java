@@ -4,6 +4,7 @@ import Factory.RepositoryFactory;
 import Repository.Repository;
 import Service.CererePrietenieService;
 import Service.PrietenieService;
+import Service.RaportService;
 import Service.UtilizatorService;
 import domain.*;
 import javafx.application.Application;
@@ -28,12 +29,13 @@ public class StartApplication extends Application {
         UtilizatorService utilizatorService = new UtilizatorService(userRepo, friendshipRepo);
         PrietenieService prietenieService = new PrietenieService(friendshipRepo, userRepo);
         CererePrietenieService cererePrietenieService = new CererePrietenieService(requestRepo, userRepo, prietenieService);
+        RaportService raportService = new RaportService(userRepo, friendshipRepo, requestRepo);
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/main-view.fxml"));
         Scene scene = new Scene(loader.load(), 850, 550);
 
         MainController controller = loader.getController();
-        controller.setServices(utilizatorService,prietenieService,cererePrietenieService, primaryStage);
+        controller.setServices(utilizatorService,prietenieService,cererePrietenieService, raportService, primaryStage);
 
         primaryStage.setTitle("Social Network");
         primaryStage.setScene(scene);

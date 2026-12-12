@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="550.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.RapoarteController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <padding>
+                <Insets top="12.0" right="15.0" bottom="10.0" left="15.0"/>
+            </padding>
+            <Label fx:id="currentUserLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"
+                   text="Rapoarte utilizator"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="R1: Istoric perioada">
+                <VBox spacing="10.0">
+                    <padding>
+                        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="De la:"/>
+                        <DatePicker fx:id="fromDatePicker"/>
+                        <Label text="Pana la:"/>
+                        <DatePicker fx:id="toDatePicker"/>
+                        <Button text="Genereaza" onAction="#handleGenereazaIstoric"/>
+                    </HBox>
+                    <TableView fx:id="istoricTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colIstoricData" prefWidth="160.0" text="Data"/>
+                            <TableColumn fx:id="colIstoricTip" prefWidth="170.0" text="Tip"/>
+                            <TableColumn fx:id="colIstoricPartener" prefWidth="240.0" text="Utilizator"/>
+                            <TableColumn fx:id="colIstoricStatus" prefWidth="150.0" text="Status"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="R2: Top users (dupa prieteni)">
+                <VBox spacing="10.0">
+                    <padding>
+                        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Numar utilizatori:"/>
+                        <Spinner fx:id="topNSpinner" editable="true" prefWidth="90.0"/>
+                        <Button text="Afiseaza Top" onAction="#handleGenereazaTopN"/>
+                    </HBox>
+                    <TableView fx:id="topNTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTopNume" prefWidth="250.0" text="Nume"/>
+                            <TableColumn fx:id="colTopPrenume" prefWidth="250.0" text="Prenume"/>
+                            <TableColumn fx:id="colTopPrieteni" prefWidth="180.0" text="Nr. Prieteni"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="R3: Sugestii prietenie">
+                <VBox spacing="10.0">
+                    <padding>
+                        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Button text="Calculeaza sugestii" onAction="#handleGenereazaSugestii"/>
+                    </HBox>
+                    <TableView fx:id="sugestiiTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colSugNume" prefWidth="250.0" text="Nume"/>
+                            <TableColumn fx:id="colSugPrenume" prefWidth="250.0" text="Prenume"/>
+                            <TableColumn fx:id="colSugComuni" prefWidth="180.0" text="Prieteni comuni"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="R4: Statistici">
+                <VBox spacing="10.0">
+                    <padding>
+                        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Button text="Incarca statistici" onAction="#handleGenereazaStatistici"/>
+                    </HBox>
+                    <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                        <PieChart fx:id="cereriPieChart" animated="false" title="Cereri pe status" HBox.hgrow="ALWAYS"/>
+                        <BarChart fx:id="prieteniiBarChart" animated="false" title="Prietenii noi pe luni" HBox.hgrow="ALWAYS">
+                            <xAxis>
+                                <CategoryAxis label="Luna"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Nr. prietenii" minorTickVisible="false" tickUnit="1.0"/>
+                            </yAxis>
+                        </BarChart>
+                    </HBox>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
